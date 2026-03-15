@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AquaFinder - Buscador Acuícola</title>
+    <style>
+        :root {
+            --primary-blue: #1e40af;
+            --primary-blue-hover: #1e3a8a;
+            --bg-gray: #f3f4f6;
+            --card-bg: #ffffff;
+            --text-main: #1f2937;
+            --text-muted: #6b7280;
+            --border-color: #d1d5db;
+            --whatsapp-green: #25D366;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-gray);
+            color: var(--text-main);
+            padding-bottom: 50px;
+        }
+
+        /* Header */
+        header {
+            background-color: var(--bg-gray);
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #e5e7eb;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .logo {
+            color: var(--primary-blue);
+            font-size: 1.5rem;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        .header-info {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            font-size: 0.85rem;
+        }
+
+        .whatsapp-btn {
+            background-color: transparent;
+            color: var(--whatsapp-green);
+            border: 1px solid var(--whatsapp-green);
+            padding: 4px 12px;
+            border-radius: 15px;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            margin-top: 5px;
+            font-weight: 500;
+        }
+
+        /* Main Container */
+        .container {
+            max-width: 800px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+
+        /* Search Card */
+        .search-card {
+            background-color: var(--card-bg);
+            border-radius: 8px;
+            padding: 25px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            margin-bottom: 40px;
+        }
+
+        h1 {
+            font-size: 1.4rem;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin-bottom: 25px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 8px;
+            font-size: 0.95rem;
+        }
+
+        select, textarea {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            background-color: #f9fafb;
+            font-size: 1rem;
+            color: var(--text-main);
+        }
+
+        select:focus, textarea:focus {
+            outline: none;
+            border-color: var(--primary-blue);
+            box-shadow: 0 0 0 3px rgba(30, 64, 175, 0.2);
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 80px;
+        }
+
+        .search-btn {
+            width: 100%;
+            background-color: var(--primary-blue);
+            color: white;
+            border: none;
+            padding: 12px;
+            border-radius: 6px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+
+        .search-btn:hover {
+            background-color: var(--primary-blue-hover);
+        }
+
+        /* Tools Section */
+        .tools-section {
+            text-align: center;
+        }
+
+        .tools-section h2 {
+            font-size: 1.3rem;
+            margin-bottom: 5px;
+        }
+
+        .tools-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 25px;
+            text-align: left;
+        }
+
+        .tool-card {
+            background-color: var(--card-bg);
+            padding: 20px;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+        }
+
+        .tool-icon {
+            display: inline-block;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background-color: #e0e7ff;
+            color: var(--primary-blue);
+            text-align: center;
+            line-height: 32px;
+            margin-bottom: 10px;
+            font-weight: bold;
+        }
+
+        .tool-title {
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+        
+        .tool-desc {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-bottom: 15px;
+        }
+
+        .tool-btn {
+            display: inline-block;
+            padding: 6px 15px;
+            background-color: #4b5563;
+            color: white;
+            text-decoration: none;
+            border-radius: 4px;
+            font-size: 0.85rem;
+        }
+
+        /* Error Message Styles (Not needed for this solution, but kept to mimic layout if desired) */
+        .error-msg {
+            display: none;
+            background-color: #fee2e2;
+            color: #991b1b;
+            padding: 10px;
+            border-radius: 6px;
+            font-size: 0.85rem;
+            margin-top: 15px;
+            border: 1px solid #f87171;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <a href="#" class="logo">AquaFinder</a>
+        <div class="header-info">
+            <span>Un proyecto de: Jaime Ulises Paz Lopez</span>
+            <a href="#" class="whatsapp-btn">💬 Catálogo WhatsApp</a>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="search-card">
+            <h1>Buscador de Proveedores Acuícolas</h1>
+            <p class="subtitle">Encuentra lo que necesitas para tu proyecto acuícola en Latinoamérica y el mundo.</p>
+
+            <div class="form-group">
+                <label for="pais">1. Selecciona tu país</label>
+                <select id="pais">
+                    <option value="" disabled selected>-- Elige un país --</option>
+                    <option value="Argentina">Argentina</option>
+                    <option value="Bolivia">Bolivia</option>
+                    <option value="Chile">Chile</option>
+                    <option value="Colombia">Colombia</option>
+                    <option value="Costa Rica">Costa Rica</option>
+                    <option value="Cuba">Cuba</option>
+                    <option value="Ecuador">Ecuador</option>
+                    <option value="El Salvador">El Salvador</option>
+                    <option value="España">España</option>
+                    <option value="Guatemala">Guatemala</option>
+                    <option value="Guinea Ecuatorial">Guinea Ecuatorial</option>
+                    <option value="Honduras">Honduras</option>
+                    <option value="México">México</option>
+                    <option value="Nicaragua">Nicaragua</option>
+                    <option value="Panamá">Panamá</option>
+                    <option value="Paraguay">Paraguay</option>
+                    <option value="Perú">Perú</option>
+                    <option value="República Dominicana">República Dominicana</option>
+                    <option value="Uruguay">Uruguay</option>
+                    <option value="Venezuela">Venezuela</option>
+                    <option value="Global">Resto del Mundo</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="busqueda">2. Detalla qué producto o servicio buscas</label>
+                <textarea id="busqueda" placeholder="Ej: Sensores de oxígeno disuelto para granjas de camarón."></textarea>
+            </div>
+
+            <button class="search-btn" onclick="ejecutarBusqueda()">Buscar Proveedores</button>
+            <div id="error-container" class="error-msg"></div>
+        </div>
+
+        <div class="tools-section">
+            <h2>Descubre Mis Otras Herramientas para Acuicultura</h2>
+            <p class="subtitle">Un ecosistema de aplicaciones gratuitas para potenciar tus proyectos.</p>
+            
+            <div class="tools-grid">
+                <div class="tool-card">
+                    <div class="tool-icon" style="background-color: #e0f2fe;">🐟</div>
+                    <div class="tool-title">Patologías de Tilapia</div>
+                    <div class="tool-desc">Guía de referencia para identificar y entender las principales enfermedades que afectan a los cultivos de tilapia.</div>
+                    <a href="#" class="tool-btn">Visitar Herramienta</a>
+                </div>
+                <div class="tool-card">
+                    <div class="tool-icon" style="background-color: #fee2e2; color: #dc2626;">🦐</div>
+                    <div class="tool-title">Patología TEN en Camarón</div>
+                    <div class="tool-desc">Guía especializada en la Necrosis Epidérmica y de Tejidos (TEN), una condición patológica en camarones.</div>
+                    <a href="#" class="tool-btn">Visitar Herramienta</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function ejecutarBusqueda() {
+            const selectPais = document.getElementById('pais');
+            const inputBusqueda = document.getElementById('busqueda');
+            const errorContainer = document.getElementById('error-container');
+            
+            const pais = selectPais.value;
+            const busqueda = inputBusqueda.value.trim();
+
+            // Validación básica
+            if (!pais || !busqueda) {
+                errorContainer.style.display = 'block';
+                errorContainer.textContent = 'Por favor, selecciona un país y escribe qué producto o servicio buscas.';
+                return;
+            }
+
+            errorContainer.style.display = 'none';
+
+            // Construir la consulta de búsqueda optimizada (Sin API)
+            // Se añaden palabras clave para forzar la búsqueda de proveedores
+            let terminoBusqueda = `${busqueda} proveedores acuicultura`;
+            if (pais !== 'Global') {
+                terminoBusqueda += ` en ${pais}`;
+            }
+
+            // Crear la URL de Google Search
+            const googleSearchUrl = `https://www.google.com/search?q=${encodeURIComponent(terminoBusqueda)}`;
+
+            // Redirigir al usuario en una nueva pestaña
+            window.open(googleSearchUrl, '_blank');
+        }
+    </script>
+</body>
+</html>
